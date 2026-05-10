@@ -13,3 +13,7 @@ A small responsive Instagram-style coffee card built with HTML and CSS.
 ## Preview
 
 ![Preview](screenshot.png)
+
+## Live Demo
+
+[View Site](https://alenamail06-coder.github.io/Lena_01_coder_projects/)
