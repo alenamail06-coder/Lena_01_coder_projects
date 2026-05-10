@@ -13,7 +13,7 @@ body{
     #e6dccf 100%);
 
 }
-.wrapper{
+.page{
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -24,8 +24,8 @@ body{
     position: relative;
     overflow:hidden;
 aspect-ratio: 4 / 5;
-width: min(92vw, 420px);
-border-radius: 24px;
+width: min(90vw, 520px);
+border-radius: 28px;
 }
     .card-image{ 
         position: absolute;
@@ -35,88 +35,89 @@ border-radius: 24px;
    object-fit: cover;
    z-index: 0;
 object-position: center 60%;}
-   .insta-card > *:not(.card-image){
-    position: relative;
-    z-index: 1;
-   }
+
+   
    .overlay{
     position:absolute;
-    inset: 0px;
-    display: grid;
-    grid-template-rows: auto auto 1fr auto;
-    gap: 10px;
-
-z-index: 2;
-   }
-   .text-top,
-   .text-tags,
-   .text-bottom{
-    position: absolute;
-    left: 320px;
-    right: 16px;
+    inset: 0;
     z-index: 2;
-   }
-   .text-top-left{
-     position:absolute;
-    top:24px;
-left: 16px;
-}
-   .text-center-right{position:absolute;
-     top: 110px;
-    left: 16px;
-right:16px; }
-   .text-bottom-right{
-    position:absolute;
-    bottom: 16px;
-    left: 16px;
-    right: 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-   }
+    padding: 8px;
+    display: grid;
+    grid-template-rows: 1fr auto auto;
+    gap: 12px;
+    width: 100%;
+    height: 100%;
+ }
 
-.badge{
-   position: absolute;
-   bottom: 16px;
-   left: 16px;
-   font-size: 12px;
-   opacity: 0.85;
-   z-index: 3;
-   padding: 2px 6px;
-   border-radius: 6px;
+.text-content {
+
+    align-self: end;
+    flex-direction: column;
     
 }
-.badge::before{
-    content: "";
-    position: absolute;
-    inset: -6px -10px;
-    background: radial-gradient
-    (ellipse at center,
-     rgba(255, 255, 255, 0.45),
-    rgba(255, 255, 255, 0.18),
-    transparent 70%);
-    z-index: 2;
-    filter: blur(3px);
-}
-.subtitle{
-    margin-top: 32px;
-    font-size: clamp(16px, 2.2vw, 26px);
-    color: rgba(0, 0, 0, 0.65);
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    align-self: self-start;
-}
 .main-text{
-    margin-top: 32px;
-    font-size: clamp(24px, 3.4vw, 38px);
-    line-height: 1.25;
-    color: rgba(0, 0, 0, 0.85);
+
+  
+    font-size: clamp(12px, 1.6vw, 38px);
+    line-height: 1;
+    font-weight: 400;
+    color: rgba(243, 240, 240, 0.9);
     font-family: 'Great Vibes', cursive;
-    align-items: right;
-    text-align: right;
-    width:fit-content;
-}
+     }
+
+.subtitle{
+    font-size: clamp(14px, 2vw, 20px);
+    line-height: 1.2;
+    color: rgba(242, 240, 240, 0.85);
+    font-family: 'Playfair Display', serif;
+    font-style: italic; } 
+
+    .text-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        
+       
+    }
+
 .tags{
     font-size: clamp(12px, 1.6vw, 16px);
-    color:rgba(0, 0, 0, 0.6)
+    line-height: 1;
+    color:rgba(246, 245, 245, 0.862);
+ }
+    
+.badge{
+   font-size: 12px;
+   opacity: 0.85;
+   padding: 2px 6px;
+   border-radius: 6px; 
+    color:rgba(246, 245, 245, 0.862)
 }
+@media (max-width: 480px) {
+    .page {
+        padding: 16px;
+    }
+    .insta-card {
+        width: min(92vw, 360px);
+        border-radius: 20px;
+    }
+    .overlay {
+        padding: 18px;
+        gap: 8px;
+    }
+    .main-text {
+        font-size: clamp(22px, 8vw, 32px);
+    }
+    .subtitle {
+        font-size: clamp(14px, 5vw, 18px);
+    }
+    .tags,
+    .badge {
+        font-size: 11px;
+    }
+    .text-bottom {
+        gap: 8px;
+    }
+    
+}
+
